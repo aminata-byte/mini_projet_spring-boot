@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: head('Liste des catégories')"></head>
+<body class="container mt-4">
+
+<!-- Navbar -->
+<div th:replace="fragments/header :: navbar"></div>
+
+<h2 class="mb-4">📂 Liste des catégories</h2>
+
+<!-- Bouton Ajouter catégorie -->
+<div class="mb-3">
+    <a class="btn btn-success" th:href="@{/categories/add}">➕ Ajouter une catégorie</a>
+</div>
+
+<!-- Tableau des catégories -->
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+    <tr>
+        <th>Nom de la catégorie</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="cat : ${categories}">
+        <td th:text="${cat.name}"></td>
+        <td>
+            <a class="btn btn-primary btn-sm" th:href="@{/categories/edit/{id}(id=${cat.id})}">✏️ Editer</a>
+            <a class="btn btn-danger btn-sm"
+               th:href="@{/categories/delete/{id}(id=${cat.id})}"
+               onclick="return confirm('Voulez-vous vraiment supprimer cette catégorie ?')">
+                🗑️ Supprimer
+            </a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<!-- Footer -->
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

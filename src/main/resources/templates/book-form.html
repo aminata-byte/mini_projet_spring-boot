@@ -1,55 +1,61 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>Ajouter / Éditer un livre</title>
-    <!-- ✅ Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="container mt-5">
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" th:href="@{/}">📚 BookApp</a>
-        <div>
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                <li class="nav-item"><a class="nav-link" th:href="@{/}">Accueil</a></li>
-                <li class="nav-item"><a class="nav-link" th:href="@{/books}">Liste des livres</a></li>
-                <li class="nav-item"><a class="nav-link" th:href="@{/books/new}">Ajouter un livre</a></li>
-            </ul>
-        </div>
-    </div>
-</nav>
+<head th:replace="fragments/header :: head('Livre')"></head>
+<body class="container mt-4">
 
+<div th:replace="fragments/header :: navbar"></div>
 
-<h2 class="mb-4">📖 Ajouter / Éditer un Livre</h2>
+<h2 class="mb-4" th:text="${book.id} != null ? '✏️ Éditer le livre' : '📚 Ajouter un livre'"></h2>
 
-<form th:action="@{/books}" th:object="${book}" method="post" class="card p-4 shadow-sm">
+<form th:action="${book.id} != null ? @{'/books/update/' + ${book.id}} : @{/books}"
+      th:object="${book}" method="post">
 
+    <!-- Titre -->
     <div class="mb-3">
-        <label for="title" class="form-label">Titre :</label>
-        <input type="text" id="title" th:field="*{title}" class="form-control" required>
+        <label for="title" class="form-label">Titre</label>
+        <input type="text" th:field="*{title}" class="form-control" id="title">
+        <div class="text-danger" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
     </div>
 
+    <!-- Auteur -->
     <div class="mb-3">
-        <label for="author" class="form-label">Auteur :</label>
-        <input type="text" id="author" th:field="*{author}" class="form-control" required>
+        <label for="author" class="form-label">Auteur</label>
+        <input type="text" th:field="*{author}" class="form-control" id="author">
+        <div class="text-danger" th:if="${#fields.hasErrors('author')}" th:errors="*{author}"></div>
     </div>
 
+    <!-- Année de publication -->
     <div class="mb-3">
-        <label for="isbn" class="form-label">ISBN :</label>
-        <input type="text" id="isbn" th:field="*{isbn}" class="form-control" required>
+        <label for="publicationYear" class="form-label">Année de publication</label>
+        <input type="number" th:field="*{publicationYear}" class="form-control" id="publicationYear">
+        <div class="text-danger" th:if="${#fields.hasErrors('publicationYear')}" th:errors="*{publicationYear}"></div>
     </div>
 
+    <!-- ISBN -->
     <div class="mb-3">
-        <label for="year" class="form-label">Année :</label>
-        <input type="number" id="year" th:field="*{year}" class="form-control" required>
+        <label for="isbn" class="form-label">ISBN</label>
+        <input type="text" th:field="*{isbn}" class="form-control" id="isbn">
+        <div class="text-danger" th:if="${#fields.hasErrors('isbn')}" th:errors="*{isbn}"></div>
     </div>
 
-    <div class="d-flex justify-content-between">
-        <a th:href="@{/books}" class="btn btn-secondary">↩️ Retour</a>
-        <button type="submit" class="btn btn-primary">💾 Sauvegarder</button>
+    <!-- Catégorie -->
+    <div class="mb-3">
+        <label for="category" class="form-label">Catégorie</label>
+        <select th:field="*{category.id}" class="form-select" id="category">
+            <option th:each="cat : ${categories}"
+                    th:value="${cat.id}"
+                    th:text="${cat.name}"
+                    th:selected="${book.category != null} ? ${book.category.id} == ${cat.id} : false">
+            </option>
+        </select>
     </div>
+
+    <!-- Boutons -->
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+    <a th:href="@{/books}" class="btn btn-secondary">Annuler</a>
+
 </form>
 
+<div th:replace="fragments/footer :: footer"></div>
 </body>
 </html>

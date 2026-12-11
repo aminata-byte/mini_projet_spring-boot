@@ -1,8 +1,18 @@
-INSERT INTO book (title, author, publication_year, isbn)
-VALUES ('Une si longue lettre', 'Mariama Bâ', 2000, '978-1234567890');
+-- Création des tables (si elles n'existent pas déjà)
+CREATE TABLE IF NOT EXISTS category (
+                                        id BIGINT AUTO_INCREMENT PRIMARY KEY,
+                                        name VARCHAR(255) NOT NULL
+    );
 
-INSERT INTO book (title, author, publication_year, isbn)
-VALUES ('L’aventure ambiguë', 'Cheikh Hamidou Kane', 1961, '978-0987654321');
+CREATE TABLE IF NOT EXISTS book (
+                                    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+                                    title VARCHAR(255) NOT NULL,
+    author VARCHAR(255),
+    publication_year INT,
+    isbn VARCHAR(50),
+    category_id BIGINT,
+    CONSTRAINT fk_category FOREIGN KEY (category_id) REFERENCES category(id)
+    );
 
-INSERT INTO book (title, author, publication_year, isbn)
-VALUES ('Le Vieux Nègre et la Médaille', 'Ferdinand Oyono', 1956, '978-1122334455');
+-- Aucune donnée insérée pour repartir à zéro
+-- Tu pourras ajouter tes INSERT plus tard quand tu voudras
